@@ -1,74 +1,167 @@
-// ========== DANE PROJEKTÓW (edytuj lub dodawaj tutaj) ==========
+// ========== DANE PROJEKTÓW (wspólne dla Portfolio i Linkowni) ==========
 const PROJECTS = [
   {
-    id: "portfolio",
-    title: "Portfolio na GitHub Pages",
+    id: "mdchan-downloader",
+    title: "md-chan downloader",
     category: "web",
     categoryLabel: "Web",
-    shortDesc: "Lekka strona wizytówka w czystym HTML, CSS i JS bez zewnętrznych frameworków.",
+    shortDesc:
+      "Aplikacja w przeglądarce do szybkiego pobierania filmów z YouTube, Twittera (X), Instagrama, TikToka i Pinteresta.",
     fullDesc:
-      "Responsywna strona portfolio z przełącznikiem motywu zapisywanym w localStorage, filtrowaniem projektów i natywnym oknem modalnym <dialog>.",
-    tags: ["HTML5", "CSS3", "JavaScript"],
+      "Niewielka aplikacja webowa pozwalająca pobierać filmy w formacie MP4 z popularnych portali społecznościowych bezpośrednio z poziomu przeglądarki.",
+    tags: ["HTML5", "CSS Grid", "JavaScript", "localStorage"],
     learned:
-      "Praca ze zmiennymi CSS (custom properties), dostępność modali oraz czyste oddzielenie struktury, stylów i logiki.",
-    repoUrl: "https://github.com/twoj-nick/twoj-nick.github.io",
-    demoUrl: ""
+      "Implementacja rozwiązań opartych o API takie jak cobalt, obsługa formularzy i asynchronicznych zapytań w JavaScript.",
+    demoUrl: "https://tile0107.github.io/mdchandownloader/",
+    repoUrl: "https://github.com/tile0107/mdchandownloader"
+  },
+  {
+    id: "mdchan-clicker",
+    title: "md-chan clicker",
+    category: "web",
+    categoryLabel: "Web",
+    shortDesc:
+      "Przeglądarkowa gra typu clicker z ulepszeniami, progresją i zapisem stanu rozgrywki.",
+    fullDesc:
+      "Interaktywna gra typu clicker działająca w przeglądarce, w której gracz zdobywa punkty, odblokowuje ulepszenia i rozwija swój wynik.",
+    tags: ["HTML5", "CSS3", "JavaScript", "localStorage"],
+    learned:
+      "Zarządzanie stanem gry w JavaScript, pętle czasowe, obsługa zdarzeń oraz zapisywanie postępów w localStorage.",
+    demoUrl: "https://tile0107.github.io/klikxorr/",
+    repoUrl: "https://github.com/tile0107/klikxorr"
+  },
+  {
+    id: "republic-of-markdown",
+    title: "Republic of Markdown",
+    category: "web",
+    categoryLabel: "Web",
+    shortDesc:
+      "Projekt webowy poświęcony pracy z formatem Markdown i przejrzystej prezentacji treści.",
+    fullDesc:
+      "Strona i narzędzie webowe skupione wokół składni Markdown — wygodnego tworzenia, formatowania i organizacji dokumentów tekstowych.",
+    tags: ["HTML5", "CSS3", "JavaScript", "Markdown"],
+    learned:
+      "Praca ze składnią i renderowaniem Markdown w przeglądarce, projektowanie czytelnego interfejsu oraz publikacja na GitHub Pages.",
+    demoUrl: "https://tile0107.github.io/republicofmarkdown/",
+    repoUrl: "https://github.com/tile0107/republicofmarkdown"
   },
   {
     id: "md-pipeline",
     title: "Konwerter dokumentacji do Markdown",
     category: "automation",
     categoryLabel: "Automatyzacja",
-    shortDesc: "Skrypt porządkujący notatki i eksporty PDF/HTML do spójnego formatu Markdown.",
+    shortDesc:
+      "Narzędzie porządkujące notatki i eksporty PDF/HTML do spójnego formatu Markdown.",
     fullDesc:
       "Narzędzie stworzone na potrzeby uporządkowania bazy wiedzy. Czyści nadmiarowe znaczniki, standaryzuje nagłówki i przygotowuje pliki pod dalsze wyszukiwanie.",
     tags: ["Python", "Markdown", "CLI"],
     learned:
       "Parsowanie tekstu wyrażeniami regularnymi, obsługa kodowania znaków i projektowanie powtarzalnego pipeline'u plików.",
-    repoUrl: "https://tile0107.github.io/konwerteronline/",
-    demoUrl: ""
+    demoUrl: "https://github.com/tile0107/konwerter",
+    repoUrl: "https://github.com/tile0107/konwerter"
   },
   {
-    id: "workout-calc",
-    title: "Pobieracz filmów z socialmediów",
+    id: "portfolio",
+    title: "Portfolio na GitHub Pages",
     category: "web",
     categoryLabel: "Web",
-    shortDesc: "Aplikacja w przeglądarce do szybkiego pobierania filmów z yt, twittera, instagrama, tiktoka, pinteresta.",
+    shortDesc:
+      "Lekka strona wizytówka oraz Linkownia w czystym HTML, CSS i JS bez zewnętrznych frameworków.",
     fullDesc:
-      "Niewielka aplikacja webowa pozwalająca pobierac filmy w formacie mp4 z popuularnych poratli.",
-    tags: ["HTML5", "CSS Grid", "JavaScript", "localStorage"],
+      "Responsywna strona portfolio z osobną podstroną Linkownia, przełącznikiem motywu zapisywanym w localStorage, filtrowaniem projektów i natywnym oknem modalnym <dialog>.",
+    tags: ["HTML5", "CSS3", "JavaScript"],
     learned:
-      "implementacja frameworków takich jak cobalt.",
-    repoUrl: "https://tile0107.github.io/mdchandownloader/",
-    demoUrl: ""
+      "Praca ze zmiennymi CSS (custom properties), dostępność modali, wielostronicowa struktura na GitHub Pages oraz czyste oddzielenie struktury, stylów i logiki.",
+    demoUrl: "https://tile0107.github.io/",
+    repoUrl: "https://github.com/tile0107/tile0107.github.io"
   }
 ];
 
 // ========== MOTYW (DARK / LIGHT) ==========
 const htmlEl = document.documentElement;
 const themeToggleBtn = document.getElementById("theme-toggle");
-const themeIcon = themeToggleBtn.querySelector(".theme-icon");
 
 function applyTheme(theme) {
   htmlEl.setAttribute("data-theme", theme);
-  themeIcon.textContent = theme === "dark" ? "☀️" : "🌙";
+  if (themeToggleBtn) {
+    const themeIcon = themeToggleBtn.querySelector(".theme-icon");
+    if (themeIcon) {
+      themeIcon.textContent = theme === "dark" ? "☀️" : "🌙";
+    }
+  }
   localStorage.setItem("theme", theme);
 }
 
 const savedTheme = localStorage.getItem("theme");
-const preferredTheme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
 applyTheme(savedTheme || "dark");
 
-themeToggleBtn.addEventListener("click", () => {
-  const current = htmlEl.getAttribute("data-theme");
-  applyTheme(current === "dark" ? "light" : "dark");
+if (themeToggleBtn) {
+  themeToggleBtn.addEventListener("click", () => {
+    const current = htmlEl.getAttribute("data-theme");
+    applyTheme(current === "dark" ? "light" : "dark");
+  });
+}
+
+// ========== MENU MOBILNE ==========
+const menuToggleBtn = document.getElementById("menu-toggle");
+const mainNav = document.getElementById("main-nav");
+
+if (menuToggleBtn && mainNav) {
+  menuToggleBtn.addEventListener("click", () => {
+    const isOpen = mainNav.classList.toggle("open");
+    menuToggleBtn.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  mainNav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      mainNav.classList.remove("open");
+      menuToggleBtn.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
+// ========== TOAST & KOPIOWANIE DO SCHOWKA ==========
+const toast = document.getElementById("toast");
+let toastTimeout;
+
+function showToast(message) {
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => toast.classList.remove("show"), 2500);
+}
+
+async function copyToClipboard(text, customLabel) {
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast(customLabel || `Skopiowano: ${text}`);
+  } catch {
+    showToast("Nie udało się skopiować — zaznacz adres ręcznie.");
+  }
+}
+
+document.addEventListener("click", (event) => {
+  const copyTrigger = event.target.closest("[data-copy-text]");
+  if (!copyTrigger) return;
+  copyToClipboard(copyTrigger.dataset.copyText);
 });
 
-// ========== RENDEROWANIE I FILTROWANIE PROJEKTÓW ==========
+const copyLinkowniaUrlBtn = document.getElementById("copy-linkownia-url");
+if (copyLinkowniaUrlBtn) {
+  copyLinkowniaUrlBtn.addEventListener("click", () => {
+    const cleanUrl = window.location.href.split("#")[0];
+    copyToClipboard(cleanUrl, `Skopiowano adres Linkowni: ${cleanUrl}`);
+  });
+}
+
+// ========== RENDEROWANIE PROJEKTÓW NA STRONIE GŁÓWNEJ ==========
 const projectsGrid = document.getElementById("projects-grid");
-const filterButtons = document.querySelectorAll(".filter-btn");
+const filterButtons = document.querySelectorAll("[data-filter]");
 
 function renderProjects(filter = "all") {
+  if (!projectsGrid) return;
+
   const filtered =
     filter === "all" ? PROJECTS : PROJECTS.filter((project) => project.category === filter);
 
@@ -79,6 +172,7 @@ function renderProjects(filter = "all") {
         <div>
           <div class="project-meta">
             <span>${project.categoryLabel}</span>
+            ${project.demoUrl ? '<span class="badge-live">Live</span>' : ""}
           </div>
           <h3>${project.title}</h3>
           <p>${project.shortDesc}</p>
@@ -93,9 +187,15 @@ function renderProjects(filter = "all") {
             <button class="link-btn" type="button" data-open-modal="${project.id}">
               Szczegóły →
             </button>
-            <a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer">
-              Kod ↗
-            </a>
+            <div class="project-footer-links">
+              <a href="linkownia.html#projekty-linkownia">Linkownia</a>
+              ${
+                project.demoUrl
+                  ? `<a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer">Live ↗</a>`
+                  : ""
+              }
+              <a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer">Kod ↗</a>
+            </div>
           </div>
         </div>
       </article>
@@ -104,17 +204,19 @@ function renderProjects(filter = "all") {
     .join("");
 }
 
-filterButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    filterButtons.forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    renderProjects(btn.dataset.filter);
+if (projectsGrid) {
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterButtons.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProjects(btn.dataset.filter);
+    });
   });
-});
 
-renderProjects();
+  renderProjects();
+}
 
-// ========== MODAL ZE SZCZEGÓŁAMI ==========
+// ========== MODAL ZE SZCZEGÓŁAMI (STRONA GŁÓWNA) ==========
 const modal = document.getElementById("project-modal");
 const modalCloseBtn = document.getElementById("modal-close");
 const modalTitle = document.getElementById("modal-title");
@@ -123,57 +225,102 @@ const modalTags = document.getElementById("modal-tags");
 const modalLearned = document.getElementById("modal-learned");
 const modalLinks = document.getElementById("modal-links");
 
-projectsGrid.addEventListener("click", (event) => {
-  const trigger = event.target.closest("[data-open-modal]");
-  if (!trigger) return;
+if (projectsGrid && modal) {
+  projectsGrid.addEventListener("click", (event) => {
+    const trigger = event.target.closest("[data-open-modal]");
+    if (!trigger) return;
 
-  const project = PROJECTS.find((p) => p.id === trigger.dataset.openModal);
-  if (!project) return;
+    const project = PROJECTS.find((p) => p.id === trigger.dataset.openModal);
+    if (!project) return;
 
-  modalTitle.textContent = project.title;
-  modalDescription.textContent = project.fullDesc;
-  modalLearned.textContent = project.learned;
-  modalTags.innerHTML = project.tags.map((tag) => `<li>${tag}</li>`).join("");
+    modalTitle.textContent = project.title;
+    modalDescription.textContent = project.fullDesc;
+    modalLearned.textContent = project.learned;
+    modalTags.innerHTML = project.tags.map((tag) => `<li>${tag}</li>`).join("");
 
-  let linksHtml = `<a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Repozytorium ↗</a>`;
-  if (project.demoUrl) {
-    linksHtml += `<a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Podgląd live ↗</a>`;
-  }
-  modalLinks.innerHTML = linksHtml;
+    let linksHtml = "";
+    if (project.demoUrl) {
+      linksHtml += `<a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Otwórz aplikację ↗</a>`;
+    }
+    linksHtml += `<a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Repozytorium ↗</a>`;
+    linksHtml += `<a href="linkownia.html" class="btn btn-secondary">Linkownia →</a>`;
+    modalLinks.innerHTML = linksHtml;
 
-  modal.showModal();
-});
+    modal.showModal();
+  });
 
-modalCloseBtn.addEventListener("click", () => modal.close());
+  modalCloseBtn.addEventListener("click", () => modal.close());
 
-// Zamknięcie po kliknięciu w tło poza oknem modala
-modal.addEventListener("click", (event) => {
-  if (event.target === modal) {
-    modal.close();
-  }
-});
-
-// ========== KOPIOWANIE E-MAILA + TOAST ==========
-const copyEmailBtn = document.getElementById("copy-email-btn");
-const toast = document.getElementById("toast");
-let toastTimeout;
-
-function showToast(message) {
-  toast.textContent = message;
-  toast.classList.add("show");
-  clearTimeout(toastTimeout);
-  toastTimeout = setTimeout(() => toast.classList.remove("show"), 2500);
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) {
+      modal.close();
+    }
+  });
 }
 
-copyEmailBtn.addEventListener("click", async () => {
-  const email = copyEmailBtn.dataset.email;
-  try {
-    await navigator.clipboard.writeText(email);
-    showToast(`Skopiowano: ${email}`);
-  } catch {
-    showToast("Nie udało się skopiować — zaznacz adres poniżej.");
-  }
-});
+// ========== RENDEROWANIE KART NA PODSTRONIE LINKOWNIA ==========
+const linkowniaGrid = document.getElementById("linkownia-projects-grid");
+const linkowniaFilterButtons = document.querySelectorAll("[data-linkownia-filter]");
+
+function renderLinkownia(filter = "all") {
+  if (!linkowniaGrid) return;
+
+  const filtered =
+    filter === "all" ? PROJECTS : PROJECTS.filter((project) => project.category === filter);
+
+  linkowniaGrid.innerHTML = filtered
+    .map((project) => {
+      const targetUrl = project.demoUrl || project.repoUrl;
+      return `
+      <article class="linkownia-card">
+        <div>
+          <div class="project-meta">
+            <span>${project.categoryLabel}</span>
+            ${project.demoUrl ? '<span class="badge-live">Live ↗</span>' : ""}
+          </div>
+          <h3>${project.title}</h3>
+          <p>${project.shortDesc}</p>
+          <a class="linkownia-url" href="${targetUrl}" target="_blank" rel="noopener noreferrer">
+            ${targetUrl}
+          </a>
+        </div>
+
+        <div>
+          <ul class="tag-list">
+            ${project.tags.map((tag) => `<li>${tag}</li>`).join("")}
+          </ul>
+
+          <div class="linkownia-actions">
+            <div class="linkownia-actions-group">
+              <a href="${targetUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                Otwórz ↗
+              </a>
+              <button class="btn btn-secondary btn-sm" type="button" data-copy-text="${targetUrl}">
+                Kopiuj link
+              </button>
+            </div>
+            <a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="link-btn">
+              Kod ↗
+            </a>
+          </div>
+        </div>
+      </article>
+    `;
+    })
+    .join("");
+}
+
+if (linkowniaGrid) {
+  linkowniaFilterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      linkowniaFilterButtons.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderLinkownia(btn.dataset.linkowniaFilter);
+    });
+  });
+
+  renderLinkownia();
+}
 
 // ========== ANIMACJA SEKCJI PRZY PRZEWIJANIU ==========
 const revealElements = document.querySelectorAll(".reveal");
@@ -193,4 +340,7 @@ const observer = new IntersectionObserver(
 revealElements.forEach((el) => observer.observe(el));
 
 // ========== AKTUALNY ROK W STOPCE ==========
-document.getElementById("year").textContent = new Date().getFullYear();
+const yearEl = document.getElementById("year");
+if (yearEl) {
+  yearEl.textContent = new Date().getFullYear();
+}

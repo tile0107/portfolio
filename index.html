@@ -13,23 +13,30 @@
   <link rel="stylesheet" href="style.css" />
   <script src="script.js" defer></script>
 </head>
+</head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="logo">
+      <a href="index.html" class="logo">
         <span class="logo-prompt">~/</span>tile0107
       </a>
 
-      <nav class="nav" aria-label="Nawigacja główna">
+      <nav id="main-nav" class="nav" aria-label="Nawigacja główna">
         <a href="#o-mnie">O mnie</a>
         <a href="#stack">Stack</a>
         <a href="#projekty">Projekty</a>
+        <a href="linkownia.html">Linkownia</a>
         <a href="#kontakt">Kontakt</a>
       </nav>
 
-      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Przełącz motyw jasny/ciemny" title="Zmień motyw">
-        <span class="theme-icon" aria-hidden="true">☀️</span>
-      </button>
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Przełącz motyw jasny/ciemny" title="Zmień motyw">
+          <span class="theme-icon" aria-hidden="true">☀️</span>
+        </button>
+        <button id="menu-toggle" class="icon-btn mobile-menu-btn" type="button" aria-label="Otwórz menu" aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -52,6 +59,7 @@
 
         <div class="hero-actions">
           <a href="#projekty" class="btn btn-primary">Zobacz projekty</a>
+          <a href="linkownia.html" class="btn btn-secondary">Linkownia ↗</a>
           <a href="https://github.com/tile0107" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
             GitHub ↗
           </a>
@@ -73,7 +81,7 @@
     <span class="str">"HTML &amp; CSS"</span>,
     <span class="str">"JavaScript (ES6+)"</span>,
     <span class="str">"Automatyzacja w Pythonie"</span>
-    ],
+  ],
   <span class="key">"openToWork"</span>: <span class="bool">true</span>
 }</code></pre>
       </div>
@@ -128,10 +136,13 @@
       <div class="section-head">
         <h2 class="section-title"><span class="hash">#</span> Projekty</h2>
 
-        <div class="filters" role="group" aria-label="Filtruj projekty">
-          <button class="filter-btn active" type="button" data-filter="all">Wszystkie</button>
-          <button class="filter-btn" type="button" data-filter="web">Web</button>
-          <button class="filter-btn" type="button" data-filter="automation">Automatyzacja</button>
+        <div class="section-head-actions">
+          <div class="filters" role="group" aria-label="Filtruj projekty">
+            <button class="filter-btn active" type="button" data-filter="all">Wszystkie</button>
+            <button class="filter-btn" type="button" data-filter="web">Web</button>
+            <button class="filter-btn" type="button" data-filter="automation">Automatyzacja</button>
+          </div>
+          <a href="linkownia.html" class="link-btn">Wszystkie linki (Linkownia) →</a>
         </div>
       </div>
 
@@ -148,26 +159,29 @@
         </p>
 
         <div class="contact-actions">
-          <button id="copy-email-btn" class="btn btn-primary" type="button" data-email="krasucki.piotr@gmail.com">
+          <button id="copy-email-btn" class="btn btn-primary" type="button" data-copy-text="krasucki.piotr@gmail.com">
             Skopiuj adres e-mail
           </button>
           <a href="https://github.com/tile0107" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
             GitHub ↗
           </a>
-          <a href="https://www.linkedin.com/in/piotr-krasucki-a132b4137/"_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          <a href="https://www.linkedin.com/in/piotr-krasucki-a132b4137/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
             LinkedIn ↗
+          </a>
+          <a href="linkownia.html" class="btn btn-secondary">
+            Linkownia →
           </a>
         </div>
 
-        <p class="contact-hint"></p>
+        <p class="contact-hint">krasucki.piotr@gmail.com</p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>© <span id="year"></span> tile0107 </span>
-      <span>Zbudowane w so czystym HTML, CSS i JS</span>
+      <span>© <span id="year"></span> tile0107</span>
+      <span>Zbudowane w czystym HTML, CSS i JS</span>
     </div>
   </footer>
 
