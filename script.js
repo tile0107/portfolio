@@ -12,7 +12,7 @@ const PROJECTS = [
     learned:
       "Praca ze zmiennymi CSS (custom properties), dostępność modali oraz czyste oddzielenie struktury, stylów i logiki.",
     repoUrl: "https://github.com/twoj-nick/twoj-nick.github.io",
-    demoUrl: "https://twoj-nick.github.io"
+    demoUrl: ""
   },
   {
     id: "md-pipeline",
@@ -25,21 +25,21 @@ const PROJECTS = [
     tags: ["Python", "Markdown", "CLI"],
     learned:
       "Parsowanie tekstu wyrażeniami regularnymi, obsługa kodowania znaków i projektowanie powtarzalnego pipeline'u plików.",
-    repoUrl: "https://github.com/twoj-nick/md-pipeline",
+    repoUrl: "https://tile0107.github.io/konwerteronline/",
     demoUrl: ""
   },
   {
     id: "workout-calc",
-    title: "Prosty kalkulator objętości treningowej",
+    title: "Pobieracz filmów z socialmediów",
     category: "web",
     categoryLabel: "Web",
-    shortDesc: "Aplikacja w przeglądarce do szybkiego liczenia tonażu i zapisywania serii lokalnie.",
+    shortDesc: "Aplikacja w przeglądarce do szybkiego pobierania filmów z yt, twittera, instagrama, tiktoka, pinteresta.",
     fullDesc:
-      "Niewielka aplikacja webowa pozwalająca dodać ćwiczenie, ciężar i powtórzenia, a następnie podliczająca łączną objętość sesji z zapisem w localStorage.",
+      "Niewielka aplikacja webowa pozwalająca pobierac filmy w formacie mp4 z popuularnych poratli.",
     tags: ["HTML5", "CSS Grid", "JavaScript", "localStorage"],
     learned:
-      "Dynamiczne renderowanie elementów DOM, delegacja zdarzeń i walidacja formularzy po stronie przeglądarki.",
-    repoUrl: "https://github.com/twoj-nick/workout-calc",
+      "implementacja frameworków takich jak cobalt.",
+    repoUrl: "https://tile0107.github.io/mdchandownloader/",
     demoUrl: ""
   }
 ];
