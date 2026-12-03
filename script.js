@@ -51,13 +51,13 @@ const PROJECTS = [
     category: "automation",
     categoryLabel: "Automatyzacja",
     shortDesc:
-      "Narzędzie porządkujące notatki i eksporty PDF/HTML do spójnego formatu Markdown.",
+      "Narzędzie do konwertowania plików txt, pdf,  xls, xlsx  w formie skryptu w pythonie.",
     fullDesc:
       "Narzędzie stworzone na potrzeby uporządkowania bazy wiedzy. Czyści nadmiarowe znaczniki, standaryzuje nagłówki i przygotowuje pliki pod dalsze wyszukiwanie.",
     tags: ["Python", "Markdown", "CLI"],
     learned:
       "Parsowanie tekstu wyrażeniami regularnymi, obsługa kodowania znaków i projektowanie powtarzalnego pipeline'u plików.",
-    demoUrl: "https://tile0107.github.io/konwerter/",
+    demoUrl: "https://github.com/tile0107/konwerter",
     repoUrl: "https://github.com/tile0107/konwerter"
   },
   {
