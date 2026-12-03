@@ -133,10 +133,6 @@ a:hover {
   gap: 0.5rem;
 }
 
-.mobile-menu-btn {
-  display: none;
-}
-
 /* ========== PRZYCISKI ========== */
 .btn {
   display: inline-flex;
@@ -202,6 +198,11 @@ a:hover {
 
 .icon-btn:hover {
   background: var(--surface-hover);
+}
+
+/* Ukryty na desktopie, widoczny dopiero poniżej 820px */
+.icon-btn.mobile-menu-btn {
+  display: none;
 }
 
 /* ========== HERO ========== */
@@ -307,6 +308,7 @@ a:hover {
 .section {
   padding: 3rem 0;
   border-top: 1px solid var(--border);
+  scroll-margin-top: 72px;
 }
 
 .section-head {
@@ -777,7 +779,7 @@ a:hover {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .mobile-menu-btn {
+  .icon-btn.mobile-menu-btn {
     display: inline-flex;
   }
 

@@ -57,8 +57,8 @@ const PROJECTS = [
     tags: ["Python", "Markdown", "CLI"],
     learned:
       "Parsowanie tekstu wyrażeniami regularnymi, obsługa kodowania znaków i projektowanie powtarzalnego pipeline'u plików.",
-    demoUrl: "https://github.com/tile0107/konwerter",
-    repoUrl: "https://github.com/tile0107/konwerter"
+    demoUrl: "https://tile0107.github.io/konwerteronline/",
+    repoUrl: "https://github.com/tile0107/konwerteronline"
   },
   {
     id: "portfolio",
@@ -106,17 +106,47 @@ if (themeToggleBtn) {
 const menuToggleBtn = document.getElementById("menu-toggle");
 const mainNav = document.getElementById("main-nav");
 
+function setMobileMenuOpen(isOpen) {
+  if (!menuToggleBtn || !mainNav) return;
+  mainNav.classList.toggle("open", isOpen);
+  menuToggleBtn.setAttribute("aria-expanded", String(isOpen));
+  const menuIcon = menuToggleBtn.querySelector(".menu-icon");
+  if (menuIcon) {
+    menuIcon.textContent = isOpen ? "✕" : "☰";
+  }
+}
+
 if (menuToggleBtn && mainNav) {
-  menuToggleBtn.addEventListener("click", () => {
-    const isOpen = mainNav.classList.toggle("open");
-    menuToggleBtn.setAttribute("aria-expanded", String(isOpen));
+  menuToggleBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const isOpen = !mainNav.classList.contains("open");
+    setMobileMenuOpen(isOpen);
   });
 
   mainNav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      mainNav.classList.remove("open");
-      menuToggleBtn.setAttribute("aria-expanded", "false");
-    });
+    link.addEventListener("click", () => setMobileMenuOpen(false));
+  });
+
+  document.addEventListener("click", (event) => {
+    if (
+      mainNav.classList.contains("open") &&
+      !mainNav.contains(event.target) &&
+      !menuToggleBtn.contains(event.target)
+    ) {
+      setMobileMenuOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && mainNav.classList.contains("open")) {
+      setMobileMenuOpen(false);
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 820 && mainNav.classList.contains("open")) {
+      setMobileMenuOpen(false);
+    }
   });
 }
 
