@@ -47,7 +47,7 @@ const PROJECTS = [
   },
   {
     id: "md-pipeline",
-    title: "Konwerter dokumentacji do Markdown",
+    title: "Konwerter dokumentacji do Markdown offline",
     category: "automation",
     categoryLabel: "Automatyzacja",
     shortDesc:
@@ -57,8 +57,8 @@ const PROJECTS = [
     tags: ["Python", "Markdown", "CLI"],
     learned:
       "Parsowanie tekstu wyrażeniami regularnymi, obsługa kodowania znaków i projektowanie powtarzalnego pipeline'u plików.",
-    demoUrl: "https://tile0107.github.io/konwerteronline/",
-    repoUrl: "https://github.com/tile0107/konwerteronline"
+    demoUrl: "https://tile0107.github.io/konwerter/",
+    repoUrl: "https://github.com/tile0107/konwerter"
   },
   {
     id: "portfolio",
