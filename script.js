@@ -72,8 +72,8 @@ const PROJECTS = [
     tags: ["HTML5", "CSS3", "JavaScript"],
     learned:
       "Praca ze zmiennymi CSS (custom properties), dostępność modali, wielostronicowa struktura na GitHub Pages oraz czyste oddzielenie struktury, stylów i logiki.",
-    demoUrl: "https://tile0107.github.io/",
-    repoUrl: "https://github.com/tile0107/tile0107.github.io"
+    demoUrl: "https://tile0107.github.io/portfolio/",
+    repoUrl: "https://github.com/tile0107/portfolio"
   }
 ];
 
