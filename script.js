@@ -8,10 +8,10 @@ const PROJECTS = [
     shortDesc:
       "Narzędzie do wygodnego pobierania i zapisywania wiadomości głosowych z komunikatora Messenger.",
     fullDesc:
-      "Skrypt i narzędzie stworzone do szybkiego pobierania nagrań głosowych z rozmów w Messengerze oraz zapisywania ich lokalnie jako pliki audio.",
-    tags: ["Python", "JavaScript", "Audio", "CLI"],
+      "Skrypt działający w przeglądarce, stworzony do szybkiego wyciągania i zapisywania nagrań głosowych z rozmów w Messengerze jako lokalne pliki audio.",
+    tags: ["JavaScript", "Browser", "Audio", "DOM"],
     learned:
-      "Analiza żądań sieciowych w przeglądarce, obsługa strumieni multimedialnych oraz automatyzacja pobierania plików.",
+      "Analiza żądań sieciowych i struktury DOM w przeglądarce, obsługa strumieni audio oraz pobieranie plików po stronie klienta.",
     demoUrl: "",
     repoUrl: "https://github.com/tile0107/messenger-voice-dl"
   },
