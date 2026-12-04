@@ -89,21 +89,6 @@ const PROJECTS = [
       "Parsowanie tekstu wyrażeniami regularnymi, obsługa kodowania znaków i projektowanie powtarzalnego pipeline'u plików.",
     demoUrl: "https://tile0107.github.io/konwerteronline/",
     repoUrl: "https://github.com/tile0107/konwerteronline"
-  },
-  {
-    id: "portfolio",
-    title: "Portfolio na GitHub Pages",
-    category: "web",
-    categoryLabel: "Web",
-    shortDesc:
-      "Lekka strona wizytówka oraz Linkownia w czystym HTML, CSS i JS bez zewnętrznych frameworków.",
-    fullDesc:
-      "Responsywna strona portfolio z osobną podstroną Linkownia, przełącznikiem motywu zapisywanym w localStorage, filtrowaniem projektów i natywnym oknem modalnym <dialog>.",
-    tags: ["HTML5", "CSS3", "JavaScript"],
-    learned:
-      "Praca ze zmiennymi CSS (custom properties), dostępność modali, wielostronicowa struktura na GitHub Pages oraz czyste oddzielenie struktury, stylów i logiki.",
-    demoUrl: "https://tile0107.github.io/",
-    repoUrl: "https://github.com/tile0107/tile0107.github.io"
   }
 ];
 
