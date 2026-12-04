@@ -1,6 +1,36 @@
 // ========== DANE PROJEKTÓW (wspólne dla Portfolio i Linkowni) ==========
 const PROJECTS = [
   {
+    id: "messenger-voice-dl",
+    title: "messenger-voice-dl",
+    category: "automation",
+    categoryLabel: "Automatyzacja",
+    shortDesc:
+      "Narzędzie do wygodnego pobierania i zapisywania wiadomości głosowych z komunikatora Messenger.",
+    fullDesc:
+      "Skrypt i narzędzie stworzone do szybkiego pobierania nagrań głosowych z rozmów w Messengerze oraz zapisywania ich lokalnie jako pliki audio.",
+    tags: ["Python", "JavaScript", "Audio", "CLI"],
+    learned:
+      "Analiza żądań sieciowych w przeglądarce, obsługa strumieni multimedialnych oraz automatyzacja pobierania plików.",
+    demoUrl: "",
+    repoUrl: "https://github.com/tile0107/messenger-voice-dl"
+  },
+  {
+    id: "mib-std2-aatokombi0369t",
+    title: "mib-std2-AAtoKombi0369t",
+    category: "automation",
+    categoryLabel: "Automatyzacja",
+    shortDesc:
+      "Narzędzie i modyfikacja dla jednostek MIB STD2 (0369T) umożliwiająca przekazywanie danych z Android Auto na wyświetlacz zegarów (Kombi).",
+    fullDesc:
+      "Projekt przygotowany z myślą o jednostkach multimedialnych MIB STD2 w wersji 0369T w celu obsługi komunikacji między Android Auto a zestawem wskaźników (Kombi).",
+    tags: ["MIB STD2", "Android Auto", "Automotive", "Scripting"],
+    learned:
+      "Praca ze strukturą oprogramowania jednostek MIB STD2, konfiguracją interfejsów komunikacyjnych oraz testowaniem modyfikacji w środowisku docelowym.",
+    demoUrl: "",
+    repoUrl: "https://github.com/tile0107/mib-std2-AAtoKombi0369t"
+  },
+  {
     id: "mdchan-downloader",
     title: "md-chan downloader",
     category: "web",
@@ -47,18 +77,18 @@ const PROJECTS = [
   },
   {
     id: "md-pipeline",
-    title: "Konwerter dokumentacji do Markdown offline",
+    title: "Konwerter dokumentacji do Markdown",
     category: "automation",
     categoryLabel: "Automatyzacja",
     shortDesc:
-      "Narzędzie do konwertowania plików txt, pdf,  xls, xlsx  w formie skryptu w pythonie.",
+      "Narzędzie porządkujące notatki i eksporty PDF/HTML do spójnego formatu Markdown.",
     fullDesc:
       "Narzędzie stworzone na potrzeby uporządkowania bazy wiedzy. Czyści nadmiarowe znaczniki, standaryzuje nagłówki i przygotowuje pliki pod dalsze wyszukiwanie.",
     tags: ["Python", "Markdown", "CLI"],
     learned:
       "Parsowanie tekstu wyrażeniami regularnymi, obsługa kodowania znaków i projektowanie powtarzalnego pipeline'u plików.",
-    demoUrl: "https://github.com/tile0107/konwerter",
-    repoUrl: "https://github.com/tile0107/konwerter"
+    demoUrl: "https://tile0107.github.io/konwerteronline/",
+    repoUrl: "https://github.com/tile0107/konwerteronline"
   },
   {
     id: "portfolio",
@@ -72,8 +102,8 @@ const PROJECTS = [
     tags: ["HTML5", "CSS3", "JavaScript"],
     learned:
       "Praca ze zmiennymi CSS (custom properties), dostępność modali, wielostronicowa struktura na GitHub Pages oraz czyste oddzielenie struktury, stylów i logiki.",
-    demoUrl: "https://tile0107.github.io/portfolio/",
-    repoUrl: "https://github.com/tile0107/portfolio"
+    demoUrl: "https://tile0107.github.io/",
+    repoUrl: "https://github.com/tile0107/tile0107.github.io"
   }
 ];
 
