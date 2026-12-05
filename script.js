@@ -1,6 +1,21 @@
 // ========== DANE PROJEKTÓW (wspólne dla Portfolio i Linkowni) ==========
 const PROJECTS = [
   {
+    id: "gargantua-simulator",
+    title: "Gargantua Simulator",
+    category: "web",
+    categoryLabel: "Web",
+    shortDesc:
+      "Interaktywna symulacja czarnej dziury Gargantua z dyskiem akrecyjnym i soczewkowaniem grawitacyjnym działająca w przeglądarce.",
+    fullDesc:
+      "Przeglądarkowa wizualizacja i symulator supermasywnej czarnej dziury Gargantua, pozwalający obserwować dysk akrecyjny oraz zakrzywienie światła w czasie rzeczywistym.",
+    tags: ["HTML5", "CSS3", "JavaScript", "Canvas / WebGL"],
+    learned:
+      "Renderowanie grafiki w czasie rzeczywistym w przeglądarce, praca z kamerą i parametrami symulacji oraz optymalizacja animacji.",
+    demoUrl: "https://tile0107.github.io/gargantua-simulator/",
+    repoUrl: "https://github.com/tile0107/gargantua-simulator"
+  },
+  {
     id: "messenger-voice-dl",
     title: "messenger-voice-dl",
     category: "automation",
