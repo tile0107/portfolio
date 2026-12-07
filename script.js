@@ -1,7 +1,7 @@
 // ========== TŁUMACZENIA INTERFEJSU (EN domyślnie / PL) ==========
 const UI_TRANSLATIONS = {
   en: {
-    pageTitleIndex: "tile0107 — Junior Web Developer",
+    pageTitleIndex: "tile0107 — portfolio",
     pageTitleLinks: "Links — tile0107",
     navLabel: "Main navigation",
     langSwitcherLabel: "Language switcher",
@@ -44,7 +44,7 @@ const UI_TRANSLATIONS = {
     "filter.automation": "Automation",
     "contact.title": "Contact",
     "contact.desc":
-      "Have a question about one of my projects, an idea for collaboration, or looking for a junior developer to join your team? Drop me an e-mail or reach out on GitHub.",
+      "Have a question about one of my projects, an idea for collaboration, or looking for a developer to join your team? Drop me an e-mail or reach out on GitHub.",
     "contact.copyEmail": "Copy e-mail address",
     "contact.linksBtn": "Links →",
     "footer.builtWith": "Built with pure HTML, CSS & JS",
@@ -89,7 +89,7 @@ const UI_TRANSLATIONS = {
     "toast.copyError": "Could not copy — please select the address manually."
   },
   pl: {
-    pageTitleIndex: "tile0107 — Junior Web Developer",
+    pageTitleIndex: "tile0107 — portfolio",
     pageTitleLinks: "Linkownia — tile0107",
     navLabel: "Nawigacja główna",
     langSwitcherLabel: "Przełącznik języka",
@@ -132,7 +132,7 @@ const UI_TRANSLATIONS = {
     "filter.automation": "Automatyzacja",
     "contact.title": "Kontakt",
     "contact.desc":
-      "Masz pytanie dotyczące któregoś z projektów, pomysł na współpracę albo szukasz juniora do zespołu? Napisz maila lub złap mnie na GitHubie.",
+      "Masz pytanie dotyczące któregoś z projektów, pomysł na współpracę albo szukasz deva do zespołu? Napisz maila lub złap mnie na GitHubie.",
     "contact.copyEmail": "Skopiuj adres e-mail",
     "contact.linksBtn": "Linkownia →",
     "footer.builtWith": "Zbudowane w czystym HTML, CSS i JS",
