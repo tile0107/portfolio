@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pl" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>tile0107 — Junior Web Developer</title>
-  <meta name="description" content="Portfolio Piotrka (tile0107). Aplikacje webowe, HTML, CSS, JavaScript i skrypty automatyzujące." />
+  <meta name="description" content="Piotrek's (tile0107) portfolio. Web applications, browser extensions, HTML, CSS, JavaScript, and automation scripts." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,19 +20,23 @@
         <span class="logo-prompt">~/</span>tile0107
       </a>
 
-      <nav id="main-nav" class="nav" aria-label="Nawigacja główna">
-        <a href="#o-mnie">O mnie</a>
-        <a href="#stack">Stack</a>
-        <a href="#projekty">Projekty</a>
-        <a href="linkownia.html">Linkownia</a>
-        <a href="#kontakt">Kontakt</a>
+      <nav id="main-nav" class="nav" aria-label="Main navigation" data-i18n-aria="navLabel">
+        <a href="#o-mnie" data-i18n="nav.about">About</a>
+        <a href="#stack" data-i18n="nav.stack">Stack</a>
+        <a href="#projekty" data-i18n="nav.projects">Projects</a>
+        <a href="linkownia.html" data-i18n="nav.links">Links</a>
+        <a href="#kontakt" data-i18n="nav.contact">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Przełącz motyw jasny/ciemny" title="Zmień motyw">
+        <div class="lang-switch" role="group" aria-label="Language switcher" data-i18n-aria="langSwitcherLabel">
+          <button type="button" class="lang-option active" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-option" data-lang-btn="pl" aria-pressed="false">PL</button>
+        </div>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle light/dark theme" title="Toggle theme" data-i18n-aria="themeLabel" data-i18n-title="themeTitle">
           <span class="theme-icon" aria-hidden="true">☀️</span>
         </button>
-        <button id="menu-toggle" class="icon-btn mobile-menu-btn" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="main-nav">
+        <button id="menu-toggle" class="icon-btn mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" data-i18n-aria="menuLabel">
           <span class="menu-icon" aria-hidden="true">☰</span>
         </button>
       </div>
@@ -45,27 +49,27 @@
       <div class="hero-text">
         <div class="status-badge">
           <span class="status-dot" aria-hidden="true"></span>
-          Otwarty na współpracę i pierwsze projekty
+          <span data-i18n="hero.badge">Open to collaboration and junior opportunities</span>
         </div>
 
-        <h1>Cześć, jestem Piotrek.<br />Piszę narzędzia webowe i automatyzacje.</h1>
+        <h1 data-i18n-html="hero.title">Hi, I'm Piotrek.<br />I build web tools and automations.</h1>
 
-        <p class="lead">
-          Na co dzień pracuję we wsparciu technicznym, a po godzinach tworzę małe aplikacje
-          webowe i skrypty rozwiązujące codzienne problemy — od pobierania multimediów po
-          porządkowanie dokumentacji.
+        <p class="lead" data-i18n="hero.lead">
+          I work in technical support by day, and after hours I build lightweight web apps,
+          browser extensions, and scripts that solve everyday problems — from grabbing media
+          to organizing documentation.
         </p>
 
         <div class="hero-actions">
-          <a href="#projekty" class="btn btn-primary">Zobacz projekty</a>
-          <a href="linkownia.html" class="btn btn-secondary">Linkownia ↗</a>
+          <a href="#projekty" class="btn btn-primary" data-i18n="hero.ctaProjects">View projects</a>
+          <a href="linkownia.html" class="btn btn-secondary" data-i18n="hero.ctaLinks">Links ↗</a>
           <a href="https://github.com/tile0107" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
             GitHub ↗
           </a>
         </div>
       </div>
 
-      <div class="terminal-card" aria-label="Podsumowanie profilu w formacie JSON">
+      <div class="terminal-card" aria-label="Profile summary in JSON format" data-i18n-aria="terminalLabel">
         <div class="terminal-bar">
           <span class="dot red"></span>
           <span class="dot yellow"></span>
@@ -74,48 +78,47 @@
         </div>
         <pre class="terminal-body"><code>{
   <span class="key">"name"</span>: <span class="str">"Piotrek"</span>,
-  <span class="key">"role"</span>: <span class="str">"Początkujący Web Developer"</span>,
-  <span class="key">"location"</span>: <span class="str">"Warszawa, PL"</span>,
+  <span class="key">"role"</span>: <span class="str" data-i18n="json.role">"Junior Web Developer"</span>,
+  <span class="key">"location"</span>: <span class="str" data-i18n="json.location">"Warsaw, PL"</span>,
   <span class="key">"focus"</span>: [
     <span class="str">"HTML &amp; CSS"</span>,
     <span class="str">"JavaScript (ES6+)"</span>,
-    <span class="str">"Automatyzacja w Pythonie"</span>,
-    <span class="str">"AI-assisted workflow"</span>,
-    <span class="str">"Docker"</span>
+    <span class="str" data-i18n="json.focusPython">"Python Automation"</span>,
+    <span class="str">"AI-assisted workflow"</span>
   ],
   <span class="key">"openToWork"</span>: <span class="bool">true</span>
 }</code></pre>
       </div>
     </section>
 
-    <!-- O MNIE -->
+    <!-- ABOUT -->
     <section id="o-mnie" class="section container reveal">
-      <h2 class="section-title"><span class="hash">#</span> O mnie</h2>
+      <h2 class="section-title"><span class="hash">#</span> <span data-i18n="about.title">About</span></h2>
       <div class="about-grid">
-        <p>
-          Zaczynałem od prostych stron w HTML i CSS, a z czasem doszedł do tego JavaScript oraz
-          Python do automatyzacji powtarzalnych zadań. Większość moich projektów powstaje
-          z własnej potrzeby, kiedy brakuje mi wygodnego narzędzia do pracy z plikami albo przeglądarką.
+        <p data-i18n="about.p1">
+          I started out building simple pages in HTML and CSS, and gradually expanded into
+          JavaScript, browser extensions, and Python for automating repetitive tasks. Most of my
+          projects come from my own needs whenever I miss a handy tool for working with files or the browser.
         </p>
-        <p>
-          W codziennej pracy z kodem wspieram się narzędziami AI (m.in. Gemini) przy prototypowaniu,
-          szukaniu rozwiązań i debugowaniu — pilnując przy tym, żeby rozumieć działanie całości
-          i utrzymywać czysty kod bez zbędnych zależności. Poza webem dłubię też przy skryptach CLI
-          i modyfikacjach samochodowych systemów infotainment (MIB STD2).
+        <p data-i18n="about.p2">
+          In my daily coding workflow, I leverage AI tools (including Gemini) for prototyping,
+          exploring solutions, and debugging — while making sure I understand how everything works
+          under the hood and keeping the code clean without unnecessary dependencies. Outside the web,
+          I also tinker with CLI scripts and automotive infotainment mods (MIB STD2).
         </p>
       </div>
     </section>
 
     <!-- STACK -->
     <section id="stack" class="section container reveal">
-      <h2 class="section-title"><span class="hash">#</span> Stack technologiczny</h2>
+      <h2 class="section-title"><span class="hash">#</span> <span data-i18n="stack.title">Tech Stack</span></h2>
       <div class="stack-grid">
         <div class="card">
-          <h3>Na czym już pracuję</h3>
+          <h3 data-i18n="stack.currentTitle">What I work with</h3>
           <ul class="tag-list">
-            <li>HTML5 (semantyka)</li>
+            <li data-i18n="stack.tagHtml">HTML5 (semantics)</li>
             <li>CSS3 / Flexbox / Grid</li>
-            <li>Podstawy JavaScript</li>
+            <li data-i18n="stack.tagJs">JavaScript basics</li>
             <li>Git &amp; GitHub</li>
             <li>Markdown</li>
             <li>DevTools</li>
@@ -124,47 +127,47 @@
         </div>
 
         <div class="card">
-          <h3>Co aktualnie szlifuję</h3>
+          <h3 data-i18n="stack.learningTitle">Currently sharpening</h3>
           <ul class="tag-list muted">
             <li>JavaScript (DOM, Fetch API, async/await)</li>
-            <li>Python (skrypty i automatyzacja)</li>
-            <li>Docker (lokalne środowiska)</li>
-            <li>Dostępność (a11y) i RWD</li>
+            <li data-i18n="stack.tagPython">Python (scripts &amp; automation)</li>
+            <li data-i18n="stack.tagDocker">Docker (local environments)</li>
+            <li data-i18n="stack.tagA11y">Accessibility (a11y) &amp; RWD</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- PROJEKTY -->
+    <!-- PROJECTS -->
     <section id="projekty" class="section container reveal">
       <div class="section-head">
-        <h2 class="section-title"><span class="hash">#</span> Projekty</h2>
+        <h2 class="section-title"><span class="hash">#</span> <span data-i18n="projects.title">Projects</span></h2>
 
         <div class="section-head-actions">
-          <div class="filters" role="group" aria-label="Filtruj projekty">
-            <button class="filter-btn active" type="button" data-filter="all">Wszystkie</button>
-            <button class="filter-btn" type="button" data-filter="web">Web</button>
-            <button class="filter-btn" type="button" data-filter="automation">Automatyzacja</button>
+          <div class="filters" role="group" aria-label="Filter projects" data-i18n-aria="projects.filterLabel">
+            <button class="filter-btn active" type="button" data-filter="all" data-i18n="filter.all">All</button>
+            <button class="filter-btn" type="button" data-filter="web" data-i18n="filter.web">Web</button>
+            <button class="filter-btn" type="button" data-filter="automation" data-i18n="filter.automation">Automation</button>
           </div>
-          <a href="linkownia.html" class="link-btn">Wszystkie linki (Linkownia) →</a>
+          <a href="linkownia.html" class="link-btn" data-i18n="projects.allLinks">All links (Links) →</a>
         </div>
       </div>
 
       <div id="projects-grid" class="projects-grid"></div>
     </section>
 
-    <!-- KONTAKT -->
+    <!-- CONTACT -->
     <section id="kontakt" class="section container reveal">
       <div class="contact-box">
-        <h2 class="section-title"><span class="hash">#</span> Kontakt</h2>
-        <p>
-          Masz pytanie dotyczące któregoś z projektów, pomysł na współpracę albo szukasz juniora
-          do zespołu? Napisz maila lub złap mnie na GitHubie.
+        <h2 class="section-title"><span class="hash">#</span> <span data-i18n="contact.title">Contact</span></h2>
+        <p data-i18n="contact.desc">
+          Have a question about one of my projects, an idea for collaboration, or looking for a junior
+          developer to join your team? Drop me an e-mail or reach out on GitHub.
         </p>
 
         <div class="contact-actions">
-          <button id="copy-email-btn" class="btn btn-primary" type="button" data-copy-text="krasucki.piotr@gmail.com">
-            Skopiuj adres e-mail
+          <button id="copy-email-btn" class="btn btn-primary" type="button" data-copy-text="krasucki.piotr@gmail.com" data-i18n="contact.copyEmail">
+            Copy e-mail address
           </button>
           <a href="https://github.com/tile0107" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
             GitHub ↗
@@ -172,12 +175,12 @@
           <a href="https://www.linkedin.com/in/piotr-krasucki-a132b4137/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
             LinkedIn ↗
           </a>
-          <a href="linkownia.html" class="btn btn-secondary">
-            Linkownia →
+          <a href="linkownia.html" class="btn btn-secondary" data-i18n="contact.linksBtn">
+            Links →
           </a>
         </div>
 
-        <p class="contact-hint"></p>
+        <p class="contact-hint">krasucki.piotr@gmail.com</p>
       </div>
     </section>
   </main>
@@ -186,26 +189,26 @@
     <div class="container footer-inner">
       <span>© <span id="year"></span> tile0107</span>
       <span>
-        Zbudowane w czystym HTML, CSS i JS ·
-        <a href="https://github.com/tile0107/portfolio" target="_blank" rel="noopener noreferrer">Kod źródłowy ↗</a>
+        <span data-i18n="footer.builtWith">Built with pure HTML, CSS &amp; JS</span> ·
+        <a href="https://github.com/tile0107/tile0107.github.io" target="_blank" rel="noopener noreferrer" data-i18n="footer.source">Source code ↗</a>
       </span>
     </div>
   </footer>
 
-  <!-- MODAL ZE SZCZEGÓŁAMI PROJEKTU -->
+  <!-- PROJECT DETAILS MODAL -->
   <dialog id="project-modal" class="modal" aria-labelledby="modal-title">
     <div class="modal-content">
       <div class="modal-header">
         <h3 id="modal-title"></h3>
-        <button id="modal-close" class="icon-btn" type="button" aria-label="Zamknij okno">✕</button>
+        <button id="modal-close" class="icon-btn" type="button" aria-label="Close modal" data-i18n-aria="modal.closeLabel">✕</button>
       </div>
       <p id="modal-description" class="modal-desc"></p>
       <div class="modal-section">
-        <h4>Użyte technologie</h4>
+        <h4 data-i18n="modal.techTitle">Technologies used</h4>
         <ul id="modal-tags" class="tag-list"></ul>
       </div>
       <div class="modal-section">
-        <h4>Czego się przy tym nauczyłem</h4>
+        <h4 data-i18n="modal.learnedTitle">What I learned</h4>
         <p id="modal-learned"></p>
       </div>
       <div id="modal-links" class="modal-actions"></div>

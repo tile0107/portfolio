@@ -133,6 +133,42 @@ a:hover {
   gap: 0.5rem;
 }
 
+/* ========== PRZEŁĄCZNIK JĘZYKA ========== */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  gap: 2px;
+}
+
+.lang-option {
+  height: 100%;
+  padding: 0 0.52rem;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.lang-option:hover {
+  color: var(--text);
+}
+
+.lang-option.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
 /* ========== PRZYCISKI ========== */
 .btn {
   display: inline-flex;

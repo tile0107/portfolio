@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pl" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Linkownia — tile0107</title>
-  <meta name="description" content="Wszystkie projekty, narzędzia i profile Piotrka (tile0107) w jednym miejscu." />
+  <title>Links — tile0107</title>
+  <meta name="description" content="All projects, tools, and profiles by Piotrek (tile0107) in one place." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,19 +20,23 @@
         <span class="logo-prompt">~/</span>tile0107
       </a>
 
-      <nav id="main-nav" class="nav" aria-label="Nawigacja główna">
-        <a href="index.html#o-mnie">O mnie</a>
-        <a href="index.html#stack">Stack</a>
-        <a href="index.html#projekty">Projekty</a>
-        <a href="linkownia.html" class="active-nav" aria-current="page">Linkownia</a>
-        <a href="index.html#kontakt">Kontakt</a>
+      <nav id="main-nav" class="nav" aria-label="Main navigation" data-i18n-aria="navLabel">
+        <a href="index.html#o-mnie" data-i18n="nav.about">About</a>
+        <a href="index.html#stack" data-i18n="nav.stack">Stack</a>
+        <a href="index.html#projekty" data-i18n="nav.projects">Projects</a>
+        <a href="linkownia.html" class="active-nav" aria-current="page" data-i18n="nav.links">Links</a>
+        <a href="index.html#kontakt" data-i18n="nav.contact">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Przełącz motyw jasny/ciemny" title="Zmień motyw">
+        <div class="lang-switch" role="group" aria-label="Language switcher" data-i18n-aria="langSwitcherLabel">
+          <button type="button" class="lang-option active" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-option" data-lang-btn="pl" aria-pressed="false">PL</button>
+        </div>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle light/dark theme" title="Toggle theme" data-i18n-aria="themeLabel" data-i18n-title="themeTitle">
           <span class="theme-icon" aria-hidden="true">☀️</span>
         </button>
-        <button id="menu-toggle" class="icon-btn mobile-menu-btn" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="main-nav">
+        <button id="menu-toggle" class="icon-btn mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" data-i18n-aria="menuLabel">
           <span class="menu-icon" aria-hidden="true">☰</span>
         </button>
       </div>
@@ -40,65 +44,65 @@
   </header>
 
   <main id="top">
-    <!-- NAGŁÓWEK LINKOWNI -->
+    <!-- LINKS HERO -->
     <section class="linkownia-hero container reveal">
       <div class="linkownia-top-bar">
-        <a href="index.html" class="btn btn-secondary btn-sm">← Wróć do portfolio</a>
-        <button id="copy-linkownia-url" class="btn btn-secondary btn-sm" type="button">
-          Skopiuj link do Linkowni
+        <a href="index.html" class="btn btn-secondary btn-sm" data-i18n="linksPage.back">← Back to portfolio</a>
+        <button id="copy-linkownia-url" class="btn btn-secondary btn-sm" type="button" data-i18n="linksPage.copyPageUrl">
+          Copy Links page URL
         </button>
       </div>
 
       <div class="status-badge">
         <span class="status-dot" aria-hidden="true"></span>
-        Wszystkie projekty i profile w jednym miejscu
+        <span data-i18n="linksPage.badge">All projects and profiles in one place</span>
       </div>
 
       <h1><span class="logo-prompt">~/</span>tile0107/linkownia</h1>
 
-      <p class="lead">
-        Zbiór moich aplikacji webowych, narzędzi opublikowanych na GitHub Pages oraz profili kontaktowych.
-        Możesz wygodnie otworzyć wybraną aplikację albo skopiować jej bezpośredni adres.
+      <p class="lead" data-i18n="linksPage.lead">
+        A collection of my web applications, browser extensions, GitHub Pages tools, and contact profiles.
+        Open any project directly or copy its link with a single click.
       </p>
     </section>
 
-    <!-- PROJEKTY I NARZĘDZIA -->
+    <!-- PROJECTS & TOOLS -->
     <section id="projekty-linkownia" class="section container reveal">
       <div class="section-head">
-        <h2 class="section-title"><span class="hash">#</span> Projekty i narzędzia</h2>
+        <h2 class="section-title"><span class="hash">#</span> <span data-i18n="linksPage.projectsTitle">Projects &amp; tools</span></h2>
 
-        <div class="filters" role="group" aria-label="Filtruj linki projektów">
-          <button class="filter-btn active" type="button" data-linkownia-filter="all">Wszystkie</button>
-          <button class="filter-btn" type="button" data-linkownia-filter="web">Web</button>
-          <button class="filter-btn" type="button" data-linkownia-filter="automation">Automatyzacja</button>
+        <div class="filters" role="group" aria-label="Filter project links" data-i18n-aria="linksPage.filterLabel">
+          <button class="filter-btn active" type="button" data-linkownia-filter="all" data-i18n="filter.all">All</button>
+          <button class="filter-btn" type="button" data-linkownia-filter="web" data-i18n="filter.web">Web</button>
+          <button class="filter-btn" type="button" data-linkownia-filter="automation" data-i18n="filter.automation">Automation</button>
         </div>
       </div>
 
       <div id="linkownia-projects-grid" class="linkownia-grid"></div>
     </section>
 
-    <!-- PROFILE I KONTAKT -->
+    <!-- PROFILES & CONTACT -->
     <section id="profile" class="section container reveal">
-      <h2 class="section-title"><span class="hash">#</span> Profile i kontakt</h2>
+      <h2 class="section-title"><span class="hash">#</span> <span data-i18n="linksPage.profilesTitle">Profiles &amp; contact</span></h2>
 
       <div class="linkownia-grid">
         <article class="linkownia-card">
           <div>
             <div class="project-meta">
-              <span>Strona główna</span>
+              <span data-i18n="linksPage.portfolioMeta">Main page</span>
             </div>
             <h3>Portfolio</h3>
-            <p>Moja wizytówka, informacje o mnie, aktualny stack technologiczny i opisy projektów.</p>
+            <p data-i18n="linksPage.portfolioDesc">My personal site, bio, current tech stack, and detailed project descriptions.</p>
             <a class="linkownia-url" href="https://tile0107.github.io/" target="_blank" rel="noopener noreferrer">
               https://tile0107.github.io/
             </a>
           </div>
           <div class="linkownia-actions">
-            <a href="index.html" class="btn btn-primary btn-sm">
-              Otwórz stronę →
+            <a href="index.html" class="btn btn-primary btn-sm" data-i18n="linksPage.openPage">
+              Open page →
             </a>
-            <button class="link-btn" type="button" data-copy-text="https://tile0107.github.io/">
-              Kopiuj link
+            <button class="link-btn" type="button" data-copy-text="https://tile0107.github.io/" data-i18n="card.copyLink">
+              Copy link
             </button>
           </div>
         </article>
@@ -106,20 +110,20 @@
         <article class="linkownia-card">
           <div>
             <div class="project-meta">
-              <span>Kod i repozytoria</span>
+              <span data-i18n="linksPage.githubMeta">Code &amp; repositories</span>
             </div>
             <h3>GitHub</h3>
-            <p>Moje repozytoria, eksperymenty z kodem, skrypty w Pythonie oraz projekty webowe.</p>
+            <p data-i18n="linksPage.githubDesc">My repositories, code experiments, Python scripts, and web projects.</p>
             <a class="linkownia-url" href="https://github.com/tile0107" target="_blank" rel="noopener noreferrer">
               https://github.com/tile0107
             </a>
           </div>
           <div class="linkownia-actions">
-            <a href="https://github.com/tile0107" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-              Otwórz profil ↗
+            <a href="https://github.com/tile0107" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="linksPage.openProfile">
+              Open profile ↗
             </a>
-            <button class="link-btn" type="button" data-copy-text="https://github.com/tile0107">
-              Kopiuj link
+            <button class="link-btn" type="button" data-copy-text="https://github.com/tile0107" data-i18n="card.copyLink">
+              Copy link
             </button>
           </div>
         </article>
@@ -127,20 +131,20 @@
         <article class="linkownia-card">
           <div>
             <div class="project-meta">
-              <span>Sieć zawodowa</span>
+              <span data-i18n="linksPage.linkedinMeta">Professional network</span>
             </div>
             <h3>LinkedIn</h3>
-            <p>Doświadczenie we wsparciu technicznym, ścieżka rozwoju i kontakt zawodowy.</p>
+            <p data-i18n="linksPage.linkedinDesc">Technical support experience, career path, and professional contact.</p>
             <a class="linkownia-url" href="https://www.linkedin.com/in/piotr-krasucki-a132b4137/" target="_blank" rel="noopener noreferrer">
               https://www.linkedin.com/in/piotr-krasucki-a132b4137/
             </a>
           </div>
           <div class="linkownia-actions">
-            <a href="https://www.linkedin.com/in/piotr-krasucki-a132b4137/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-              Otwórz profil ↗
+            <a href="https://www.linkedin.com/in/piotr-krasucki-a132b4137/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="linksPage.openProfile">
+              Open profile ↗
             </a>
-            <button class="link-btn" type="button" data-copy-text="https://www.linkedin.com/in/piotr-krasucki-a132b4137/">
-              Kopiuj link
+            <button class="link-btn" type="button" data-copy-text="https://www.linkedin.com/in/piotr-krasucki-a132b4137/" data-i18n="card.copyLink">
+              Copy link
             </button>
           </div>
         </article>
@@ -148,17 +152,17 @@
         <article class="linkownia-card">
           <div>
             <div class="project-meta">
-              <span>Kontakt bezpośredni</span>
+              <span data-i18n="linksPage.emailMeta">Direct contact</span>
             </div>
             <h3>E-mail</h3>
-            <p>Masz pytanie, propozycję współpracy albo feedback do projektów? Napisz wiadomość.</p>
+            <p data-i18n="linksPage.emailDesc">Have a question, collaboration idea, or feedback on my projects? Send a message.</p>
             <span class="linkownia-url-static">krasucki.piotr@gmail.com</span>
           </div>
           <div class="linkownia-actions">
-            <button class="btn btn-primary btn-sm" type="button" data-copy-text="krasucki.piotr@gmail.com">
-              Skopiuj e-mail
+            <button class="btn btn-primary btn-sm" type="button" data-copy-text="krasucki.piotr@gmail.com" data-i18n="linksPage.copyEmail">
+              Copy e-mail
             </button>
-            <a href="mailto:krasucki.piotr@gmail.com" class="link-btn">Napisz ↗</a>
+            <a href="mailto:krasucki.piotr@gmail.com" class="link-btn" data-i18n="linksPage.writeEmail">Write ↗</a>
           </div>
         </article>
       </div>
@@ -169,8 +173,8 @@
     <div class="container footer-inner">
       <span>© <span id="year"></span> tile0107</span>
       <span>
-        Zbudowane w czystym HTML, CSS i JS ·
-        <a href="https://github.com/tile0107/portfolio" target="_blank" rel="noopener noreferrer">Kod źródłowy ↗</a>
+        <span data-i18n="footer.builtWith">Built with pure HTML, CSS &amp; JS</span> ·
+        <a href="https://github.com/tile0107/tile0107.github.io" target="_blank" rel="noopener noreferrer" data-i18n="footer.source">Source code ↗</a>
       </span>
     </div>
   </footer>
